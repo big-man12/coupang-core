@@ -1,0 +1,22 @@
+{
+    "name": "coupang-core",
+    "version": "1.0.0",
+    "description": "Coupang Partners Automated Curation Platform",
+    "main": "init/scraper.js",
+    "scripts": {
+        "auth": "node init/auth-setup.js",
+        "test": "NODE_ENV=development node init/scraper.js",
+        "sync": "node init/supabase_sync.js",
+        "collect": "npm run test && npm run sync",
+        "build": "next build",
+        "deploy": "git check-ignore -q .env && git add . && git commit -m 'Coupang Project Auto-Update' && git push origin main || echo \"⚠️ 보안 경고: .env 파일이 무시되지 않고 있거나 Git 설정에 문제가 있습니다.\""
+    },
+    "dependencies": {
+        "@supabase/supabase-js": "^2.102.1",
+        "crypto-js": "^4.1.1",
+        "dotenv": "^16.0.0",
+        "playwright": "^1.40.0",
+        "playwright-extra": "^4.3.6",
+        "puppeteer-extra-plugin-stealth": "^2.11.2"
+    }
+}

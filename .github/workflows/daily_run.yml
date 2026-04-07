@@ -1,0 +1,38 @@
+name: Coupang Daily Collector
+
+on:
+  schedule:
+    # 매일 한국 시간 오전 10시 (UTC 01:00)
+    - cron: '0 1 * * *'
+  workflow_dispatch: # 수동 실행 버튼 활성화
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Collector
+        env:
+          CI: true
+          COUPANG_ID: ${{ secrets.COUPANG_ID }}
+          COUPANG_PW: ${{ secrets.COUPANG_PW }}
+          ENCRYPTION_KEY: ${{ secrets.ENCRYPTION_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NODE_ENV: production
+        run: npm run collect
